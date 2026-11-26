@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CESARANI — Personal Profile</title>
+  <meta name="description" content="CESARANI — Not just a name. It's an identity. Welcome to my world." />
+  <meta name="theme-color" content="#080808" />
+
+  <!-- Google Fonts: Bebas Neue, Orbitron, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="intro-active">
+  <!-- Subtle Cinematic Film Grain Overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       1. OPENING CINEMATIC GODZILLA INTRO STAGE
+       ========================================================= -->
+  <section id="intro-stage" class="intro-stage" aria-label="Cinematic Opening Intro">
+    <canvas id="intro-canvas" aria-hidden="true"></canvas>
+
+    <!-- Atmospheric Vignette & Atomic Flash Overlay -->
+    <div class="intro-vignette" aria-hidden="true"></div>
+    <div id="intro-flash" class="intro-flash" aria-hidden="true"></div>
+
+    <!-- Top Controls: Audio Toggle & Skip Intro -->
+    <div class="intro-controls">
+      <button
+        id="intro-sound-btn"
+        class="intro-pill-btn"
+        type="button"
+        aria-pressed="false"
+        title="Toggle cinematic sound effects"
+      >
+        <span class="sound-dot" aria-hidden="true"></span>
+        <span id="intro-sound-label">SOUND: OFF</span>
+      </button>
+
+      <button id="skip-intro-btn" class="intro-pill-btn intro-skip-btn" type="button">
+        <span>SKIP INTRO</span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Intro Progress Indicator -->
+    <div class="intro-progress-wrap" aria-hidden="true">
+      <div id="intro-progress-bar" class="intro-progress-bar"></div>
+    </div>
+
+    <!-- Center Title Reveal & Enter Gate -->
+    <div id="intro-text-layer" class="intro-text-layer">
+      <p id="intro-pretitle" class="intro-pretitle">SOMETHING BIG IS COMING...</p>
+
+      <h1 id="intro-title" class="intro-title glitch-text" data-text="CESARANI">
+        CESARANI
+      </h1>
+
+      <p id="intro-subtitle" class="intro-subtitle">WELCOME TO MY WORLD</p>
+
+      <div id="intro-cta-wrap" class="intro-cta-wrap">
+        <button id="enter-world-btn" class="enter-world-btn" type="button">
+          <span class="btn-bracket">[</span>
+          <span class="btn-label">ENTER MY WORLD</span>
+          <span class="btn-bracket">]</span>
+        </button>
+        <p class="intro-hint">Click to enter with cinematic impact</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cinematic Transition Curtain -->
+  <div id="transition-curtain" class="transition-curtain" aria-hidden="true">
+    <div class="curtain-shockwave"></div>
+  </div>
+
+  <!-- =========================================================
+       2. MAIN PROFILE WEBSITE
+       ========================================================= -->
+  <div id="main-profile" class="main-profile" hidden>
+    <!-- Ambient Floating Particles Canvas -->
+    <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+
+    <!-- Sticky Navigation -->
+    <header id="site-header" class="site-header">
+      <div class="container nav-inner">
+        <a href="#hero" class="brand-logo" aria-label="CESARANI Home">
+          <span class="brand-mark">C</span>
+          <span class="brand-word">CESARANI</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="#about">About</a>
+          <a href="#interests">Interests</a>
+          <a href="#skills">Skills</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#contact">Connect</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button id="replay-intro-btn" class="replay-btn" type="button" title="Watch the Godzilla opening intro again">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M3 3v5h5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Replay Intro</span>
+          </button>
+
+          <button
+            id="mobile-menu-btn"
+            class="mobile-menu-btn"
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-drawer" class="mobile-drawer" hidden>
+        <a href="#about" class="mobile-nav-link">About</a>
+        <a href="#interests" class="mobile-nav-link">Interests</a>
+        <a href="#skills" class="mobile-nav-link">Skills</a>
+        <a href="#gallery" class="mobile-nav-link">Gallery</a>
+        <a href="#contact" class="mobile-nav-link">Connect</a>
+        <button id="mobile-replay-btn" class="mobile-replay-btn" type="button">Replay Opening Intro</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- =======================================================
+           3. HERO SECTION
+           ======================================================= -->
+      <section id="hero" class="hero-section">
+        <!-- Parallax Kaiju Silhouette Backdrop -->
+        <div class="hero-backdrop" data-parallax="0.22" aria-hidden="true">
+          <div class="hero-crimson-aura"></div>
+          <svg class="hero-godzilla-svg" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMax slice">
+            <defs>
+              <linearGradient id="heroKaijuGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#800020" stop-opacity="0.38" />
+                <stop offset="45%" stop-color="#1a050a" stop-opacity="0.88" />
+                <stop offset="100%" stop-color="#080808" stop-opacity="1" />
+              </linearGradient>
+              <radialGradient id="eyeGlowGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ff3b5c" stop-opacity="1" />
+                <stop offset="50%" stop-color="#c1122f" stop-opacity="0.55" />
+                <stop offset="100%" stop-color="#800020" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <!-- Massive stylized Kaiju profile silhouette -->
+            <path
+              d="M120,720 L185,610 L230,570 L205,535 L255,505 L240,460 L300,435 L285,380 L355,360 L345,305 L415,295 L412,240 L482,245 L498,192 L552,215 L580,152 L618,186 L652,140 L674,175 L720,164 L768,182 L808,214 L782,242 L826,254 L792,286 L732,292 L716,334 L758,390 L795,468 L830,565 L895,720 Z"
+              fill="url(#heroKaijuGrad)"
+            />
+            <!-- Glowing Eye -->
+            <circle cx="718" cy="204" r="26" fill="url(#eyeGlowGrad)" />
+            <ellipse cx="718" cy="204" rx="5.5" ry="2.5" fill="#ffd9df" />
+          </svg>
+          <div class="hero-mist hero-mist-1"></div>
+          <div class="hero-mist hero-mist-2"></div>
+        </div>
+
+        <div class="container hero-content">
+          <div class="hero-badge reveal-item">
+            <span class="badge-pulse"></span>
+            <span>PERSONAL ARCHIVE // 2026</span>
+          </div>
+
+          <h1 class="hero-title glitch-text reveal-item" data-text="CESARANI">
+            CESARANI
+          </h1>
+
+          <p class="hero-tagline reveal-item">
+            NOT JUST A NAME. IT'S AN IDENTITY.
+          </p>
+
+          <p class="hero-description reveal-item">
+            Welcome to my personal space. Explore my identity, creativity, interests, and journey.
+          </p>
+
+          <div class="hero-actions reveal-item">
+            <a href="#about" class="btn-primary">
+              <span>Discover My Story</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 5v14M5 12l7 7 7-7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="#contact" class="btn-ghost">Let's Connect</a>
+          </div>
+        </div>
+
+        <a href="#about" class="scroll-indicator" aria-label="Scroll down to About section">
+          <span class="scroll-line"></span>
+          <span class="scroll-label">SCROLL</span>
+        </a>
+      </section>
+
+      <!-- =======================================================
+           4. ABOUT ME SECTION ("BEHIND THE NAME")
+           ======================================================= -->
+      <section id="about" class="section-block">
+        <div class="container">
+          <div class="section-header reveal-item">
+            <span class="section-kicker">01 // IDENTITY</span>
+            <h2 class="section-title">BEHIND THE NAME</h2>
+            <div class="section-divider"></div>
+          </div>
+
+          <div class="about-grid">
+            <!-- Left Portrait / Identity Frame -->
+            <div class="about-visual-card glass-card glow-card reveal-item">
+              <div class="portrait-frame">
+                <img src="cece.jpg" alt="Cesarani" loading="lazy" />
+                <div class="portrait-corner tl"></div>
+                <div class="portrait-corner tr"></div>
+                <div class="portrait-corner bl"></div>
+                <div class="portrait-corner br"></div>
+              </div>
+
+              <div class="identity-stats">
+                <div class="stat-item">
+                  <span class="stat-label">ALIAS</span>
+                  <span class="stat-value">CESARANI</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-label">PRESENCE</span>
+                  <span class="stat-value">DARK / CINEMATIC</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-label">BASE</span>
+                  <span class="stat-value">INDONESIA</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Narrative Card (Editable Placeholders) -->
+            <div class="about-story-card glass-card glow-card reveal-item">
+              <div class="story-tag">PERSONAL PROFILE</div>
+              <h3 class="story-heading">Quiet on the surface. Unstoppable underneath.</h3>
+
+              <!-- EDITABLE BIO PARAGRAPHS -->
+              <p class="story-text">
+                Hi, I'm <strong>Cesarani</strong>. Replace this paragraph with your own story—who you are, what drives you every day, and the perspective you bring to everything you create. Like the silhouette emerging through crimson fog, I believe presence doesn't need to shout to be felt.
+              </p>
+              <p class="story-text">
+                This space is a reflection of my journey—where discipline meets imagination, dark aesthetics meet bold ideas, and every experience leaves a lasting mark. Edit these lines anytime to share your personality, milestones, and favorite things.
+              </p>
+
+              <div class="trait-pills">
+                <span class="trait-pill">Bold Vision</span>
+                <span class="trait-pill">Creative Mind</span>
+                <span class="trait-pill">Detail Driven</span>
+                <span class="trait-pill">Kaiju Aesthetic</span>
+              </div>
+
+              <div class="about-meta-grid">
+                <div class="meta-box">
+                  <span class="meta-title">MY JOURNEY</span>
+                  <p class="meta-copy">
+                    Constantly evolving—learning new crafts, building personal projects, and shaping an identity that stands apart from the crowd.
+                  </p>
+                </div>
+                <div class="meta-box">
+                  <span class="meta-title">MY VIBE</span>
+                  <p class="meta-copy">
+                    Late-night atmospheres, deep maroon palettes, cinematic storytelling, and anything with raw presence and meaning.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           5. MY INTERESTS SECTION
+           ======================================================= -->
+      <section id="interests" class="section-block section-alt">
+        <div class="container">
+          <div class="section-header reveal-item">
+            <span class="section-kicker">02 // PERSPECTIVE</span>
+            <h2 class="section-title">WHAT DRIVES ME</h2>
+            <div class="section-divider"></div>
+          </div>
+
+          <div class="interests-grid">
+            <!-- Card 1: My Interests -->
+            <article class="interest-card glass-card glow-card reveal-item">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 2L15 8.5L22 9.3L17 14L18.4 21L12 17.6L5.6 21L7 14L2 9.3L9 8.5L12 2Z" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <span class="card-index">01</span>
+              <h3 class="card-title">My Interests</h3>
+              <p class="card-desc">
+                Cinematic visual worlds, dark minimalist design, futuristic interfaces, and stories with unforgettable atmosphere.
+              </p>
+              <ul class="card-tags">
+                <li>Cinema &amp; Kaiju Lore</li>
+                <li>Visual Direction</li>
+                <li>Digital Culture</li>
+              </ul>
+            </article>
+
+            <!-- Card 2: My Hobbies -->
+            <article class="interest-card glass-card glow-card reveal-item">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 3" stroke-linecap="round" />
+                </svg>
+              </div>
+              <span class="card-index">02</span>
+              <h3 class="card-title">My Hobbies</h3>
+              <p class="card-desc">
+                Late-night music sessions, exploring creative visuals, gaming, curating aesthetic moods, and capturing night scenes.
+              </p>
+              <ul class="card-tags">
+                <li>Photography</li>
+                <li>Music &amp; Sound</li>
+                <li>Gaming</li>
+              </ul>
+            </article>
+
+            <!-- Card 3: My Favorite Things -->
+            <article class="interest-card glass-card glow-card reveal-item">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 21s-7-4.5-9-9.5C1.5 7.5 4.5 4 8.2 4c2 0 3.3 1 3.8 2 .5-1 1.8-2 3.8-2C19.5 4 22.5 7.5 21 11.5c-2 5-9 9.5-9 9.5Z" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <span class="card-index">03</span>
+              <h3 class="card-title">My Favorite Things</h3>
+              <p class="card-desc">
+                Maroon-black palettes, rainy city nights, Godzilla movies, ambient basslines, and timeless bold typography.
+              </p>
+              <ul class="card-tags">
+                <li>Maroon &amp; Obsidian</li>
+                <li>Night Skylines</li>
+                <li>Monster Movies</li>
+              </ul>
+            </article>
+
+            <!-- Card 4: My Passion -->
+            <article class="interest-card glass-card glow-card reveal-item">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8Z" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <span class="card-index">04</span>
+              <h3 class="card-title">My Passion</h3>
+              <p class="card-desc">
+                Turning raw ideas into memorable experiences—building things with character, intensity, and personal signature.
+              </p>
+              <ul class="card-tags">
+                <li>Creative Expression</li>
+                <li>Self-Growth</li>
+                <li>Originality</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           6. MY SKILLS SECTION
+           ======================================================= -->
+      <section id="skills" class="section-block">
+        <div class="container">
+          <div class="section-header reveal-item">
+            <span class="section-kicker">03 // CAPABILITIES</span>
+            <h2 class="section-title">MY SKILLS</h2>
+            <div class="section-divider"></div>
+          </div>
+
+          <div class="skills-layout">
+            <div class="skills-intro glass-card glow-card reveal-item">
+              <h3>Crafted Through Focus &amp; Curiosity</h3>
+              <p>
+                Every skill below is an editable placeholder. Adjust the names, percentages, and descriptions to reflect your strongest talents—whether creative, technical, or strategic.
+              </p>
+              <div class="skills-summary-badges">
+                <div class="summary-badge">
+                  <span class="summary-num">06</span>
+                  <span class="summary-lbl">Core Disciplines</span>
+                </div>
+                <div class="summary-badge">
+                  <span class="summary-num">100%</span>
+                  <span class="summary-lbl">Commitment</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="skills-bars-grid">
+              <!-- Skill 1 -->
+              <div class="skill-card glass-card glow-card reveal-item" data-skill-level="92">
+                <div class="skill-top">
+                  <span class="skill-name">Creative Direction</span>
+                  <span class="skill-percent">92%</span>
+                </div>
+                <div class="skill-track">
+                  <div class="skill-fill"></div>
+                </div>
+                <p class="skill-note">Shaping cohesive dark visual concepts and strong personal branding.</p>
+              </div>
+
+              <!-- Skill 2 -->
+              <div class="skill-card glass-card glow-card reveal-item" data-skill-level="88">
+                <div class="skill-top">
+                  <span class="skill-name">Visual &amp; UI Design</span>
+                  <span class="skill-percent">88%</span>
+                </div>
+                <div class="skill-track">
+                  <div class="skill-fill"></div>
+                </div>
+                <p class="skill-note">Crafting sleek, atmospheric interfaces with high contrast and flow.</p>
+              </div>
+
+              <!-- Skill 3 -->
+              <div class="skill-card glass-card glow-card reveal-item" data-skill-level="85">
+                <div class="skill-top">
+                  <span class="skill-name">Content &amp; Storytelling</span>
+                  <span class="skill-percent">85%</span>
+                </div>
+                <div class="skill-track">
+                  <div class="skill-fill"></div>
+                </div>
+                <p class="skill-note">Communicating ideas with emotion, pacing, and distinct identity.</p>
+              </div>
+
+              <!-- Skill 4 -->
+              <div class="skill-card glass-card glow-card reveal-item" data-skill-level="80">
+                <div class="skill-top">
+                  <span class="skill-name">Video / Photo Editing</span>
+                  <span class="skill-percent">80%</span>
+                </div>
+                <div class="skill-track">
+                  <div class="skill-fill"></div>
+                </div>
+                <p class="skill-note">Color grading, moody lighting, and dramatic cinematic cuts.</p>
+              </div>
+
+              <!-- Skill 5 -->
+              <div class="skill-card glass-card glow-card reveal-item" data-skill-level="78">
+                <div class="skill-top">
+                  <span class="skill-name">Digital Strategy</span>
+                  <span class="skill-percent">78%</span>
+                </div>
+                <div class="skill-track">
+                  <div class="skill-fill"></div>
+                </div>
+                <p class="skill-note">Planning impactful launches, presence, and community growth.</p>
+              </div>
+
+              <!-- Skill 6 -->
+              <div class="skill-card glass-card glow-card reveal-item" data-skill-level="90">
+                <div class="skill-top">
+                  <span class="skill-name">Adaptability &amp; Execution</span>
+                  <span class="skill-percent">90%</span>
+                </div>
+                <div class="skill-track">
+                  <div class="skill-fill"></div>
+                </div>
+                <p class="skill-note">Staying calm under pressure and delivering work that stands out.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           7. GALLERY SECTION
+           ======================================================= -->
+      <section id="gallery" class="section-block section-alt">
+        <div class="container">
+          <div class="section-header reveal-item">
+            <span class="section-kicker">04 // VISUAL ARCHIVE</span>
+            <h2 class="section-title">GALLERY</h2>
+            <div class="section-divider"></div>
+            <p class="section-lead">
+              Moments, creative pieces, and visual fragments. Click any frame to inspect closer—or swap in your own photography anytime.
+            </p>
+          </div>
+
+          <div class="gallery-grid">
+            <!-- Item 1 (Large Feature) -->
+            <figure class="gallery-item gallery-item-wide reveal-item" data-title="CRIMSON HORIZON" data-category="ATMOSPHERE // 01" tabindex="0" role="button">
+              <div class="gallery-media gallery-art art-horizon">
+                <div class="art-silhouette-city"></div>
+                <div class="art-sun"></div>
+              </div>
+              <figcaption class="gallery-overlay">
+                <span class="gallery-cat">ATMOSPHERE // 01</span>
+                <h3 class="gallery-caption">CRIMSON HORIZON</h3>
+              </figcaption>
+            </figure>
+
+            <!-- Item 2 -->
+            <figure class="gallery-item reveal-item" data-title="SILENT TITAN" data-category="CONCEPT // 02" tabindex="0" role="button">
+              <div class="gallery-media gallery-art art-titan">
+                <div class="art-spines"></div>
+              </div>
+              <figcaption class="gallery-overlay">
+                <span class="gallery-cat">CONCEPT // 02</span>
+                <h3 class="gallery-caption">SILENT TITAN</h3>
+              </figcaption>
+            </figure>
+
+            <!-- Item 3 -->
+            <figure class="gallery-item reveal-item" data-title="CESARANI" data-category="PORTRAIT // 03" tabindex="0" role="button">
+              <img src="cece.jpg" alt="Cesarani Portrait" class="gallery-media gallery-photo" loading="lazy" />
+              <figcaption class="gallery-overlay">
+                <span class="gallery-cat">PORTRAIT // 03</span>
+                <h3 class="gallery-caption">CESARANI</h3>
+              </figcaption>
+            </figure>
+
+            <!-- Item 4 -->
+            <figure class="gallery-item reveal-item" data-title="ATOMIC GLOW" data-category="VISUAL STUDY // 04" tabindex="0" role="button">
+              <div class="gallery-media gallery-art art-atomic">
+                <div class="art-beam"></div>
+              </div>
+              <figcaption class="gallery-overlay">
+                <span class="gallery-cat">VISUAL STUDY // 04</span>
+                <h3 class="gallery-caption">ATOMIC GLOW</h3>
+              </figcaption>
+            </figure>
+
+            <!-- Item 5 (Wide) -->
+            <figure class="gallery-item gallery-item-wide reveal-item" data-title="AFTER THE STORM" data-category="ARCHIVE // 05" tabindex="0" role="button">
+              <div class="gallery-media gallery-art art-storm">
+                <div class="art-fog"></div>
+              </div>
+              <figcaption class="gallery-overlay">
+                <span class="gallery-cat">ARCHIVE // 05</span>
+                <h3 class="gallery-caption">AFTER THE STORM</h3>
+              </figcaption>
+            </figure>
+
+            <!-- Item 6 -->
+            <figure class="gallery-item reveal-item" data-title="OBSIDIAN CORE" data-category="IDENTITY // 06" tabindex="0" role="button">
+              <div class="gallery-media gallery-art art-core">
+                <div class="art-monogram">C</div>
+              </div>
+              <figcaption class="gallery-overlay">
+                <span class="gallery-cat">IDENTITY // 06</span>
+                <h3 class="gallery-caption">OBSIDIAN CORE</h3>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           8. CONTACT SECTION ("LET'S CONNECT")
+           ======================================================= -->
+      <section id="contact" class="section-block contact-section">
+        <div class="container">
+          <div class="section-header reveal-item">
+            <span class="section-kicker">05 // TRANSMISSION</span>
+            <h2 class="section-title">LET'S CONNECT</h2>
+            <div class="section-divider"></div>
+            <p class="section-lead">
+              Want to collaborate, share ideas, or just say hello? Reach out directly through any of my channels below.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <!-- Instagram -->
+            <a
+              href="https://instagram.com/cesarani"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-card glass-card glow-card reveal-item"
+            >
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="2" y="2" width="20" height="20" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                </svg>
+              </div>
+              <div class="contact-info">
+                <span class="contact-platform">Instagram</span>
+                <span class="contact-handle">@cesarani</span>
+              </div>
+              <span class="contact-arrow" aria-hidden="true">↗</span>
+            </a>
+
+            <!-- TikTok -->
+            <a
+              href="https://tiktok.com/@cesarani"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-card glass-card glow-card reveal-item"
+            >
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div class="contact-info">
+                <span class="contact-platform">TikTok</span>
+                <span class="contact-handle">@cesarani</span>
+              </div>
+              <span class="contact-arrow" aria-hidden="true">↗</span>
+            </a>
+
+            <!-- WhatsApp -->
+            <a
+              href="https://wa.me/6280000000000"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-card glass-card glow-card reveal-item"
+            >
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20.5l1.5-5.2A8.5 8.5 0 1 1 21 11.5Z" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div class="contact-info">
+                <span class="contact-platform">WhatsApp</span>
+                <span class="contact-handle">+62 800-0000-0000</span>
+              </div>
+              <span class="contact-arrow" aria-hidden="true">↗</span>
+            </a>
+
+            <!-- Email -->
+            <a
+              href="mailto:hello@cesarani.com"
+              class="contact-card glass-card glow-card reveal-item"
+            >
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="m3 7 9 6 9-6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div class="contact-info">
+                <span class="contact-platform">Email</span>
+                <span class="contact-handle">hello@cesarani.com</span>
+              </div>
+              <span class="contact-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =======================================================
+         9. FOOTER
+         ======================================================= -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">CESARANI</div>
+        <p class="footer-copy">&copy; 2026 CESARANI. ALL RIGHTS RESERVED.</p>
+        <p class="footer-motto">BUILT DIFFERENT. REMEMBERED FOREVER.</p>
+        <button id="footer-replay-btn" class="footer-replay-link" type="button">
+          Replay Godzilla Opening Intro
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Gallery Lightbox Modal -->
+  <div id="gallery-lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-backdrop"></div>
+    <div class="lightbox-panel glass-card">
+      <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close preview">&times;</button>
+      <div id="lightbox-preview" class="lightbox-preview"></div>
+      <div class="lightbox-meta">
+        <span id="lightbox-cat" class="gallery-cat"></span>
+        <h3 id="lightbox-title" class="lightbox-title"></h3>
+        <p class="lightbox-note">Placeholder visual — replace with your personal photography or artwork inside <code>index.html</code>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/audio.js"></script>
+  <script src="js/intro.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
