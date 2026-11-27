@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CESARANI — Personal Profile</title>
-  <meta name="description" content="CESARANI — Not just a name. It's an identity. Welcome to my world." />
+  <title>CESARANI — Profil Pribadi</title>
+  <meta name="description" content="CESARANI — Bukan sekadar nama. Ini adalah identitas. Selamat datang di duniaku." />
   <meta name="theme-color" content="#080808" />
 
   <!-- Google Fonts: Bebas Neue, Orbitron, Inter -->
@@ -33,19 +33,36 @@
 
     <!-- Top Controls: Audio Toggle & Skip Intro -->
     <div class="intro-controls">
-      <button
-        id="intro-sound-btn"
-        class="intro-pill-btn"
-        type="button"
-        aria-pressed="false"
-        title="Toggle cinematic sound effects"
-      >
-        <span class="sound-dot" aria-hidden="true"></span>
-        <span id="intro-sound-label">SOUND: OFF</span>
-      </button>
+      <div class="intro-controls-left">
+        <button
+          id="intro-sound-btn"
+          class="intro-pill-btn"
+          type="button"
+          aria-pressed="false"
+          title="Aktifkan/nonaktifkan efek suara sinematik"
+        >
+          <span class="sound-dot" aria-hidden="true"></span>
+          <span id="intro-sound-label">SUARA: OFF</span>
+        </button>
+
+        <button id="intro-pause-btn" class="intro-pill-btn intro-pause-btn" type="button" title="Jeda / Lanjutkan intro (Spasi)">
+          <svg class="pause-icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+            <rect x="6" y="4" width="4" height="16" rx="1" />
+            <rect x="14" y="4" width="4" height="16" rx="1" />
+          </svg>
+          <svg class="play-icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+            <polygon points="6,4 20,12 6,20" />
+          </svg>
+          <span class="pause-label">JEDA</span>
+        </button>
+      </div>
+
+      <div class="intro-controls-center">
+        <span id="intro-phase-label" class="intro-phase-label"></span>
+      </div>
 
       <button id="skip-intro-btn" class="intro-pill-btn intro-skip-btn" type="button">
-        <span>SKIP INTRO</span>
+        <span>LEWATI INTRO</span>
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
@@ -59,21 +76,21 @@
 
     <!-- Center Title Reveal & Enter Gate -->
     <div id="intro-text-layer" class="intro-text-layer">
-      <p id="intro-pretitle" class="intro-pretitle">SOMETHING BIG IS COMING...</p>
+      <p id="intro-pretitle" class="intro-pretitle">SESUATU YANG BESAR AKAN DATANG...</p>
 
       <h1 id="intro-title" class="intro-title glitch-text" data-text="CESARANI">
         CESARANI
       </h1>
 
-      <p id="intro-subtitle" class="intro-subtitle">WELCOME TO MY WORLD</p>
+      <p id="intro-subtitle" class="intro-subtitle">SELAMAT DATANG DI DUNIAKU</p>
 
       <div id="intro-cta-wrap" class="intro-cta-wrap">
         <button id="enter-world-btn" class="enter-world-btn" type="button">
           <span class="btn-bracket">[</span>
-          <span class="btn-label">ENTER MY WORLD</span>
+          <span class="btn-label">MASUK KE DUNIAKU</span>
           <span class="btn-bracket">]</span>
         </button>
-        <p class="intro-hint">Click to enter with cinematic impact</p>
+        <p class="intro-hint">Klik untuk masuk dengan efek sinematik</p>
       </div>
     </div>
   </section>
@@ -98,21 +115,21 @@
           <span class="brand-word">CESARANI</span>
         </a>
 
-        <nav class="nav-links" aria-label="Primary Navigation">
-          <a href="#about">About</a>
-          <a href="#interests">Interests</a>
-          <a href="#skills">Skills</a>
-          <a href="#gallery">Gallery</a>
-          <a href="#contact">Connect</a>
+        <nav class="nav-links" aria-label="Navigasi Utama">
+          <a href="#about">Tentang</a>
+          <a href="#interests">Minat</a>
+          <a href="#skills">Keahlian</a>
+          <a href="#gallery">Galeri</a>
+          <a href="#contact">Kontak</a>
         </nav>
 
         <div class="nav-actions">
-          <button id="replay-intro-btn" class="replay-btn" type="button" title="Watch the Godzilla opening intro again">
+          <button id="replay-intro-btn" class="replay-btn" type="button" title="Tonton intro pembuka sekali lagi">
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M3 12a9 9 0 1 0 3-6.7L3 8" stroke-linecap="round" stroke-linejoin="round" />
               <path d="M3 3v5h5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
-            <span>Replay Intro</span>
+            <span>Putar Ulang Intro</span>
           </button>
 
           <button
@@ -132,12 +149,12 @@
 
       <!-- Mobile Navigation Drawer -->
       <div id="mobile-drawer" class="mobile-drawer" hidden>
-        <a href="#about" class="mobile-nav-link">About</a>
-        <a href="#interests" class="mobile-nav-link">Interests</a>
-        <a href="#skills" class="mobile-nav-link">Skills</a>
-        <a href="#gallery" class="mobile-nav-link">Gallery</a>
-        <a href="#contact" class="mobile-nav-link">Connect</a>
-        <button id="mobile-replay-btn" class="mobile-replay-btn" type="button">Replay Opening Intro</button>
+        <a href="#about" class="mobile-nav-link">Tentang</a>
+        <a href="#interests" class="mobile-nav-link">Minat</a>
+        <a href="#skills" class="mobile-nav-link">Keahlian</a>
+        <a href="#gallery" class="mobile-nav-link">Galeri</a>
+        <a href="#contact" class="mobile-nav-link">Kontak</a>
+        <button id="mobile-replay-btn" class="mobile-replay-btn" type="button">Putar Ulang Intro Pembuka</button>
       </div>
     </header>
 
@@ -178,7 +195,7 @@
         <div class="container hero-content">
           <div class="hero-badge reveal-item">
             <span class="badge-pulse"></span>
-            <span>PERSONAL ARCHIVE // 2026</span>
+            <span>ARSIP PRIBADI // 2026</span>
           </div>
 
           <h1 class="hero-title glitch-text reveal-item" data-text="CESARANI">
@@ -186,27 +203,27 @@
           </h1>
 
           <p class="hero-tagline reveal-item">
-            NOT JUST A NAME. IT'S AN IDENTITY.
+            BUKAN SEKADAR NAMA. INI ADALAH IDENTITAS.
           </p>
 
           <p class="hero-description reveal-item">
-            Welcome to my personal space. Explore my identity, creativity, interests, and journey.
+            Selamat datang di ruang pribadiku. Jelajahi identitas, kreativitas, minat, dan perjalananku.
           </p>
 
           <div class="hero-actions reveal-item">
             <a href="#about" class="btn-primary">
-              <span>Discover My Story</span>
+              <span>Temukan Ceritaku</span>
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path d="M12 5v14M5 12l7 7 7-7" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </a>
-            <a href="#contact" class="btn-ghost">Let's Connect</a>
+            <a href="#contact" class="btn-ghost">Ayo Terhubung</a>
           </div>
         </div>
 
-        <a href="#about" class="scroll-indicator" aria-label="Scroll down to About section">
+        <a href="#about" class="scroll-indicator" aria-label="Gulir ke bawah ke bagian Tentang">
           <span class="scroll-line"></span>
-          <span class="scroll-label">SCROLL</span>
+          <span class="scroll-label">GULIR</span>
         </a>
       </section>
 
@@ -216,8 +233,8 @@
       <section id="about" class="section-block">
         <div class="container">
           <div class="section-header reveal-item">
-            <span class="section-kicker">01 // IDENTITY</span>
-            <h2 class="section-title">BEHIND THE NAME</h2>
+            <span class="section-kicker">01 // IDENTITAS</span>
+            <h2 class="section-title">DI BALIK NAMA</h2>
             <div class="section-divider"></div>
           </div>
 
@@ -234,15 +251,15 @@
 
               <div class="identity-stats">
                 <div class="stat-item">
-                  <span class="stat-label">ALIAS</span>
+                  <span class="stat-label">NAMA</span>
                   <span class="stat-value">CESARANI</span>
                 </div>
                 <div class="stat-item">
-                  <span class="stat-label">PRESENCE</span>
-                  <span class="stat-value">DARK / CINEMATIC</span>
+                  <span class="stat-label">KESAN</span>
+                  <span class="stat-value">GELAP / SINEMATIK</span>
                 </div>
                 <div class="stat-item">
-                  <span class="stat-label">BASE</span>
+                  <span class="stat-label">ASAL</span>
                   <span class="stat-value">INDONESIA</span>
                 </div>
               </div>
@@ -250,35 +267,35 @@
 
             <!-- Right Narrative Card (Editable Placeholders) -->
             <div class="about-story-card glass-card glow-card reveal-item">
-              <div class="story-tag">PERSONAL PROFILE</div>
-              <h3 class="story-heading">Quiet on the surface. Unstoppable underneath.</h3>
+              <div class="story-tag">PROFIL PRIBADI</div>
+              <h3 class="story-heading">Tenang di permukaan. Tak terhentikan di dalamnya.</h3>
 
-              <!-- EDITABLE BIO PARAGRAPHS -->
+              <!-- PARAGRAF BIO -->
               <p class="story-text">
-                Hi, I'm <strong>Cesarani</strong>. Replace this paragraph with your own story—who you are, what drives you every day, and the perspective you bring to everything you create. Like the silhouette emerging through crimson fog, I believe presence doesn't need to shout to be felt.
+                Hai, aku <strong>Cesarani</strong>. Aku seseorang yang suka menikmati hal-hal sederhana dalam hidup. Hobiku adalah <strong>memasak</strong> — bereksperimen di dapur dan mencoba resep baru selalu jadi kegiatan yang menyenangkan buat aku.
               </p>
               <p class="story-text">
-                This space is a reflection of my journey—where discipline meets imagination, dark aesthetics meet bold ideas, and every experience leaves a lasting mark. Edit these lines anytime to share your personality, milestones, and favorite things.
+                Hal favoritku adalah <strong>mencari tempat kopi yang bagus dan enak</strong>. Kalau lagi santai, kebiasaanku biasanya <strong>scroll TikTok</strong>, <strong>memasak</strong>, dan <strong>nongkrong</strong> bareng teman-teman. Ruang ini adalah refleksi perjalananku — tempat di mana kesederhanaan bertemu dengan semangat.
               </p>
 
               <div class="trait-pills">
-                <span class="trait-pill">Bold Vision</span>
-                <span class="trait-pill">Creative Mind</span>
-                <span class="trait-pill">Detail Driven</span>
-                <span class="trait-pill">Kaiju Aesthetic</span>
+                <span class="trait-pill">Pecinta Kopi</span>
+                <span class="trait-pill">Jago Masak</span>
+                <span class="trait-pill">Santai & Asik</span>
+                <span class="trait-pill">Estetika Gelap</span>
               </div>
 
               <div class="about-meta-grid">
                 <div class="meta-box">
-                  <span class="meta-title">MY JOURNEY</span>
+                  <span class="meta-title">PERJALANANKU</span>
                   <p class="meta-copy">
-                    Constantly evolving—learning new crafts, building personal projects, and shaping an identity that stands apart from the crowd.
+                    Terus berkembang — belajar hal baru, membangun proyek pribadi, dan membentuk identitas yang berbeda dari yang lain.
                   </p>
                 </div>
                 <div class="meta-box">
-                  <span class="meta-title">MY VIBE</span>
+                  <span class="meta-title">VIBEKU</span>
                   <p class="meta-copy">
-                    Late-night atmospheres, deep maroon palettes, cinematic storytelling, and anything with raw presence and meaning.
+                    Suasana malam hari, palet warna merah marun, cerita sinematik, dan segala sesuatu yang punya kehadiran dan makna.
                   </p>
                 </div>
               </div>
@@ -293,13 +310,13 @@
       <section id="interests" class="section-block section-alt">
         <div class="container">
           <div class="section-header reveal-item">
-            <span class="section-kicker">02 // PERSPECTIVE</span>
-            <h2 class="section-title">WHAT DRIVES ME</h2>
+            <span class="section-kicker">02 // PERSPEKTIF</span>
+            <h2 class="section-title">YANG MENGGERAKKANKU</h2>
             <div class="section-divider"></div>
           </div>
 
           <div class="interests-grid">
-            <!-- Card 1: My Interests -->
+            <!-- Kartu 1: Minatku -->
             <article class="interest-card glass-card glow-card reveal-item">
               <div class="card-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -307,18 +324,18 @@
                 </svg>
               </div>
               <span class="card-index">01</span>
-              <h3 class="card-title">My Interests</h3>
+              <h3 class="card-title">Minatku</h3>
               <p class="card-desc">
-                Cinematic visual worlds, dark minimalist design, futuristic interfaces, and stories with unforgettable atmosphere.
+                Mencari tempat kopi yang bagus dan enak, menikmati suasana kafe, dan mengeksplorasi kuliner lokal.
               </p>
               <ul class="card-tags">
-                <li>Cinema &amp; Kaiju Lore</li>
-                <li>Visual Direction</li>
-                <li>Digital Culture</li>
+                <li>Eksplorasi Kopi</li>
+                <li>Kuliner Lokal</li>
+                <li>Suasana Kafe</li>
               </ul>
             </article>
 
-            <!-- Card 2: My Hobbies -->
+            <!-- Kartu 2: Hobiku -->
             <article class="interest-card glass-card glow-card reveal-item">
               <div class="card-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -327,18 +344,18 @@
                 </svg>
               </div>
               <span class="card-index">02</span>
-              <h3 class="card-title">My Hobbies</h3>
+              <h3 class="card-title">Hobiku</h3>
               <p class="card-desc">
-                Late-night music sessions, exploring creative visuals, gaming, curating aesthetic moods, and capturing night scenes.
+                Memasak adalah hobiku — bereksperimen dengan resep baru, mencoba masakan dari berbagai daerah, dan menciptakan hidangan yang spesial.
               </p>
               <ul class="card-tags">
-                <li>Photography</li>
-                <li>Music &amp; Sound</li>
-                <li>Gaming</li>
+                <li>Memasak</li>
+                <li>Eksperimen Resep</li>
+                <li>Kuliner Nusantara</li>
               </ul>
             </article>
 
-            <!-- Card 3: My Favorite Things -->
+            <!-- Kartu 3: Hal Favoritku -->
             <article class="interest-card glass-card glow-card reveal-item">
               <div class="card-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -346,18 +363,18 @@
                 </svg>
               </div>
               <span class="card-index">03</span>
-              <h3 class="card-title">My Favorite Things</h3>
+              <h3 class="card-title">Hal Favoritku</h3>
               <p class="card-desc">
-                Maroon-black palettes, rainy city nights, Godzilla movies, ambient basslines, and timeless bold typography.
+                Mencari tempat kopi yang bagus dan enak, menikmati secangkir kopi di tempat yang nyaman, dan menemukan hidden gems di setiap kota.
               </p>
               <ul class="card-tags">
-                <li>Maroon &amp; Obsidian</li>
-                <li>Night Skylines</li>
-                <li>Monster Movies</li>
+                <li>Kopi Spesial</li>
+                <li>Tempat Nyaman</li>
+                <li>Hidden Gems</li>
               </ul>
             </article>
 
-            <!-- Card 4: My Passion -->
+            <!-- Kartu 4: Kebiasaanku -->
             <article class="interest-card glass-card glow-card reveal-item">
               <div class="card-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -365,14 +382,14 @@
                 </svg>
               </div>
               <span class="card-index">04</span>
-              <h3 class="card-title">My Passion</h3>
+              <h3 class="card-title">Kebiasaanku</h3>
               <p class="card-desc">
-                Turning raw ideas into memorable experiences—building things with character, intensity, and personal signature.
+                Scroll TikTok untuk cari inspirasi, memasak di waktu senggang, dan nongkrong bareng teman-teman di kafe favorit.
               </p>
               <ul class="card-tags">
-                <li>Creative Expression</li>
-                <li>Self-Growth</li>
-                <li>Originality</li>
+                <li>Scroll TikTok</li>
+                <li>Memasak</li>
+                <li>Nongkrong</li>
               </ul>
             </article>
           </div>
@@ -385,25 +402,25 @@
       <section id="skills" class="section-block">
         <div class="container">
           <div class="section-header reveal-item">
-            <span class="section-kicker">03 // CAPABILITIES</span>
-            <h2 class="section-title">MY SKILLS</h2>
+            <span class="section-kicker">03 // KEMAMPUAN</span>
+            <h2 class="section-title">KEAHLIANKU</h2>
             <div class="section-divider"></div>
           </div>
 
           <div class="skills-layout">
             <div class="skills-intro glass-card glow-card reveal-item">
-              <h3>Crafted Through Focus &amp; Curiosity</h3>
+              <h3>Diasah Melalui Fokus &amp; Rasa Ingin Tahu</h3>
               <p>
-                Every skill below is an editable placeholder. Adjust the names, percentages, and descriptions to reflect your strongest talents—whether creative, technical, or strategic.
+                Setiap keahlian di bawah ini mencerminkan bakat terkuatku — baik kreatif, teknis, maupun strategis.
               </p>
               <div class="skills-summary-badges">
                 <div class="summary-badge">
                   <span class="summary-num">06</span>
-                  <span class="summary-lbl">Core Disciplines</span>
+                  <span class="summary-lbl">Disiplin Inti</span>
                 </div>
                 <div class="summary-badge">
                   <span class="summary-num">100%</span>
-                  <span class="summary-lbl">Commitment</span>
+                  <span class="summary-lbl">Komitmen</span>
                 </div>
               </div>
             </div>
@@ -412,73 +429,73 @@
               <!-- Skill 1 -->
               <div class="skill-card glass-card glow-card reveal-item" data-skill-level="92">
                 <div class="skill-top">
-                  <span class="skill-name">Creative Direction</span>
+                  <span class="skill-name">Arahan Kreatif</span>
                   <span class="skill-percent">92%</span>
                 </div>
                 <div class="skill-track">
                   <div class="skill-fill"></div>
                 </div>
-                <p class="skill-note">Shaping cohesive dark visual concepts and strong personal branding.</p>
+                <p class="skill-note">Membentuk konsep visual gelap yang kohesif dan branding pribadi yang kuat.</p>
               </div>
 
               <!-- Skill 2 -->
               <div class="skill-card glass-card glow-card reveal-item" data-skill-level="88">
                 <div class="skill-top">
-                  <span class="skill-name">Visual &amp; UI Design</span>
+                  <span class="skill-name">Desain Visual &amp; UI</span>
                   <span class="skill-percent">88%</span>
                 </div>
                 <div class="skill-track">
                   <div class="skill-fill"></div>
                 </div>
-                <p class="skill-note">Crafting sleek, atmospheric interfaces with high contrast and flow.</p>
+                <p class="skill-note">Membuat antarmuka yang elegan dan atmosferik dengan kontras tinggi.</p>
               </div>
 
               <!-- Skill 3 -->
               <div class="skill-card glass-card glow-card reveal-item" data-skill-level="85">
                 <div class="skill-top">
-                  <span class="skill-name">Content &amp; Storytelling</span>
+                  <span class="skill-name">Konten &amp; Storytelling</span>
                   <span class="skill-percent">85%</span>
                 </div>
                 <div class="skill-track">
                   <div class="skill-fill"></div>
                 </div>
-                <p class="skill-note">Communicating ideas with emotion, pacing, and distinct identity.</p>
+                <p class="skill-note">Mengkomunikasikan ide dengan emosi, ritme, dan identitas yang khas.</p>
               </div>
 
               <!-- Skill 4 -->
               <div class="skill-card glass-card glow-card reveal-item" data-skill-level="80">
                 <div class="skill-top">
-                  <span class="skill-name">Video / Photo Editing</span>
+                  <span class="skill-name">Edit Video / Foto</span>
                   <span class="skill-percent">80%</span>
                 </div>
                 <div class="skill-track">
                   <div class="skill-fill"></div>
                 </div>
-                <p class="skill-note">Color grading, moody lighting, and dramatic cinematic cuts.</p>
+                <p class="skill-note">Color grading, pencahayaan moody, dan potongan sinematik yang dramatis.</p>
               </div>
 
               <!-- Skill 5 -->
               <div class="skill-card glass-card glow-card reveal-item" data-skill-level="78">
                 <div class="skill-top">
-                  <span class="skill-name">Digital Strategy</span>
+                  <span class="skill-name">Strategi Digital</span>
                   <span class="skill-percent">78%</span>
                 </div>
                 <div class="skill-track">
                   <div class="skill-fill"></div>
                 </div>
-                <p class="skill-note">Planning impactful launches, presence, and community growth.</p>
+                <p class="skill-note">Merencanakan peluncuran yang berdampak, kehadiran, dan pertumbuhan komunitas.</p>
               </div>
 
               <!-- Skill 6 -->
               <div class="skill-card glass-card glow-card reveal-item" data-skill-level="90">
                 <div class="skill-top">
-                  <span class="skill-name">Adaptability &amp; Execution</span>
+                  <span class="skill-name">Adaptabilitas &amp; Eksekusi</span>
                   <span class="skill-percent">90%</span>
                 </div>
                 <div class="skill-track">
                   <div class="skill-fill"></div>
                 </div>
-                <p class="skill-note">Staying calm under pressure and delivering work that stands out.</p>
+                <p class="skill-note">Tetap tenang di bawah tekanan dan menghasilkan karya yang menonjol.</p>
               </div>
             </div>
           </div>
@@ -491,11 +508,11 @@
       <section id="gallery" class="section-block section-alt">
         <div class="container">
           <div class="section-header reveal-item">
-            <span class="section-kicker">04 // VISUAL ARCHIVE</span>
-            <h2 class="section-title">GALLERY</h2>
+            <span class="section-kicker">04 // ARSIP VISUAL</span>
+            <h2 class="section-title">GALERI</h2>
             <div class="section-divider"></div>
             <p class="section-lead">
-              Moments, creative pieces, and visual fragments. Click any frame to inspect closer—or swap in your own photography anytime.
+              Momen, karya kreatif, dan fragmen visual. Klik bingkai mana saja untuk melihat lebih dekat — atau ganti dengan fotomu sendiri kapan saja.
             </p>
           </div>
 
@@ -574,18 +591,18 @@
       <section id="contact" class="section-block contact-section">
         <div class="container">
           <div class="section-header reveal-item">
-            <span class="section-kicker">05 // TRANSMISSION</span>
-            <h2 class="section-title">LET'S CONNECT</h2>
+            <span class="section-kicker">05 // TRANSMISI</span>
+            <h2 class="section-title">AYO TERHUBUNG</h2>
             <div class="section-divider"></div>
             <p class="section-lead">
-              Want to collaborate, share ideas, or just say hello? Reach out directly through any of my channels below.
+              Ingin berkolaborasi, berbagi ide, atau sekadar menyapa? Hubungi langsung melalui kanal di bawah ini.
             </p>
           </div>
 
           <div class="contact-grid">
             <!-- Instagram -->
             <a
-              href="https://instagram.com/cesarani"
+              href="https://instagram.com/dyracesarani"
               target="_blank"
               rel="noopener noreferrer"
               class="contact-card glass-card glow-card reveal-item"
@@ -599,14 +616,14 @@
               </div>
               <div class="contact-info">
                 <span class="contact-platform">Instagram</span>
-                <span class="contact-handle">@cesarani</span>
+                <span class="contact-handle">@dyracesarani</span>
               </div>
               <span class="contact-arrow" aria-hidden="true">↗</span>
             </a>
 
             <!-- TikTok -->
             <a
-              href="https://tiktok.com/@cesarani"
+              href="https://tiktok.com/@chesarani_"
               target="_blank"
               rel="noopener noreferrer"
               class="contact-card glass-card glow-card reveal-item"
@@ -618,14 +635,14 @@
               </div>
               <div class="contact-info">
                 <span class="contact-platform">TikTok</span>
-                <span class="contact-handle">@cesarani</span>
+                <span class="contact-handle">@chesarani_</span>
               </div>
               <span class="contact-arrow" aria-hidden="true">↗</span>
             </a>
 
             <!-- WhatsApp -->
             <a
-              href="https://wa.me/6280000000000"
+              href="https://wa.me/6285715345295"
               target="_blank"
               rel="noopener noreferrer"
               class="contact-card glass-card glow-card reveal-item"
@@ -637,7 +654,7 @@
               </div>
               <div class="contact-info">
                 <span class="contact-platform">WhatsApp</span>
-                <span class="contact-handle">+62 800-0000-0000</span>
+                <span class="contact-handle">+62 857-1534-5295</span>
               </div>
               <span class="contact-arrow" aria-hidden="true">↗</span>
             </a>
@@ -670,10 +687,10 @@
     <footer class="site-footer">
       <div class="container footer-inner">
         <div class="footer-brand">CESARANI</div>
-        <p class="footer-copy">&copy; 2026 CESARANI. ALL RIGHTS RESERVED.</p>
-        <p class="footer-motto">BUILT DIFFERENT. REMEMBERED FOREVER.</p>
+        <p class="footer-copy">&copy; 2026 CESARANI. HAK CIPTA DILINDUNGI.</p>
+        <p class="footer-motto">DIBUAT BERBEDA. DIINGAT SELAMANYA.</p>
         <button id="footer-replay-btn" class="footer-replay-link" type="button">
-          Replay Godzilla Opening Intro
+          Putar Ulang Intro Pembuka
         </button>
       </div>
     </footer>
@@ -688,7 +705,7 @@
       <div class="lightbox-meta">
         <span id="lightbox-cat" class="gallery-cat"></span>
         <h3 id="lightbox-title" class="lightbox-title"></h3>
-        <p class="lightbox-note">Placeholder visual — replace with your personal photography or artwork inside <code>index.html</code>.</p>
+        <p class="lightbox-note">Visual placeholder — ganti dengan fotografi atau karya senimu sendiri di dalam <code>index.html</code>.</p>
       </div>
     </div>
   </div>

@@ -148,6 +148,45 @@ body.intro-active {
   gap: 12px;
 }
 
+.intro-controls-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.intro-controls-center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.intro-phase-label {
+  font-family: var(--font-tech);
+  font-size: clamp(0.6rem, 1.2vw, 0.75rem);
+  letter-spacing: 0.22em;
+  color: rgba(228, 163, 173, 0.85);
+  text-shadow: 0 0 12px rgba(193, 18, 47, 0.4);
+  white-space: nowrap;
+  animation: phasePulse 2.5s ease-in-out infinite;
+}
+
+@keyframes phasePulse {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; }
+}
+
+/* Pause/Play Button */
+.intro-pause-btn .play-icon {
+  display: none;
+}
+.intro-pause-btn.is-paused .pause-icon {
+  display: none;
+}
+.intro-pause-btn.is-paused .play-icon {
+  display: block;
+}
+
 .intro-pill-btn {
   display: inline-flex;
   align-items: center;
@@ -1730,6 +1769,14 @@ body.intro-active {
 
   .gallery-grid {
     grid-auto-rows: 220px;
+  }
+
+  .intro-controls-center {
+    display: none;
+  }
+
+  .intro-controls-left {
+    flex-wrap: wrap;
   }
 }
 
